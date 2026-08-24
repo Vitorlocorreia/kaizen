@@ -1,0 +1,15 @@
+
+> temp_app@0.1.0 typecheck
+> tsc --noEmit
+
+e2e/sprint-9-onboarding.spec.ts(32,16): error TS18047: 'user.user' is possibly 'null'.
+e2e/sprint-9-onboarding.spec.ts(47,42): error TS18047: 'user.user' is possibly 'null'.
+next.config.ts(36,3): error TS2561: Object literal may only specify known properties, but 'hideSourceMaps' does not exist in type 'SentryBuildOptions'. Did you mean to write 'sourcemaps'?
+src/app/(app)/analytics/crm/page.tsx(30,11): error TS2353: Object literal may only specify known properties, and 'from' does not exist in type 'DateRange'.
+src/app/(app)/analytics/finance/page.tsx(32,11): error TS2353: Object literal may only specify known properties, and 'from' does not exist in type 'DateRange'.
+src/app/(app)/analytics/page.tsx(30,11): error TS2353: Object literal may only specify known properties, and 'from' does not exist in type 'DateRange'.
+src/app/(app)/analytics/scheduling/page.tsx(32,11): error TS2353: Object literal may only specify known properties, and 'from' does not exist in type 'DateRange'.
+src/app/layout.tsx(23,50): error TS2304: Cannot find name 'LayoutProps'.
+src/components/analytics/DateRangePicker.tsx(84,77): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+src/components/analytics/DateRangePicker.tsx(97,15): error TS2322: Type '{ initialFocus: true; mode: "range"; defaultMonth: Date | undefined; selected: DateRange | undefined; onSelect: (date: DateRange | undefined) => void; numberOfMonths: number; locale: Locale; }' is not assignable to type 'IntrinsicAttributes & (DayPickerProps & { buttonVariant?: "link" | "default" | "secondary" | "outline" | "ghost" | "destructive" | null | undefined; })'.
+  Property 'initialFocus' does not exist on type '(IntrinsicAttributes & PropsBase & PropsRange & { buttonVariant?: "link" | "default" | "secondary" | "outline" | "ghost" | "destructive" | null | undefined; }) | (IntrinsicAttributes & ... 2 more ... & { ...; })'.

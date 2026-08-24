@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── Typography (Sans-serif Inter as primary across entire system) ── */
+  --font-sans: var(--font-sans), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ── Colors (Existing mappings preserved) ─────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* ── Radius tokens ─────────────────────────────────────────────── */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  /* ── Semantic surface tokens ────────────────────────────────────── */
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* ── Brand / Interactive leather expanded ───────────────────────── */
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-interactive: var(--interactive);
+  --color-interactive-hover: var(--interactive-hover);
+  --color-interactive-active: var(--interactive-active);
+
+  /* ── Dark surface (sidebar) ─────────────────────────────────────── */
+  --color-dark-surface: var(--dark-surface);
+  --color-dark-surface-elevated: var(--dark-surface-elevated);
+  --color-dark-border: var(--dark-border);
+  --color-dark-foreground: var(--dark-foreground);
+  --color-dark-muted: var(--dark-muted);
+
+  /* ── Semantic states ────────────────────────────────────────────── */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* ── Elevation shadows ──────────────────────────────────────────── */
+  --shadow-elevation-1: var(--shadow-elevation-1);
+  --shadow-elevation-2: var(--shadow-elevation-2);
+  --shadow-elevation-3: var(--shadow-elevation-3);
+
+  /* ── Motion durations ───────────────────────────────────────────── */
+  --duration-fast: var(--duration-fast);
+  --duration-normal: var(--duration-normal);
+  --duration-slow: var(--duration-slow);
+}
+
+:root {
+  /* ────────────────────────────────────────────────────────────────
+     CORE THEME TOKENS
+  ──────────────────────────────────────────────────────────────── */
+  --background: #F7F4EF;
+  --foreground: #211E1B;
+  --card: #FFFDFC;
+  --card-foreground: #211E1B;
+  --popover: #FFFFFF;
+  --popover-foreground: #211E1B;
+  --primary: #8A5A3B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9DED2;
+  --secondary-foreground: #5C3826;
+  --muted: #F1EBE4;
+  --muted-foreground: #746F69;
+  --accent: #E9DED2;
+  --accent-foreground: #5C3826;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E2DDD7;
+  --input: #E2DDD7;
+  --ring: #8A5A3B;
+  --chart-1: #8A5A3B;
+  --chart-2: #5C3826;
+  --chart-3: #B8794A;
+  --chart-4: #357A55;
+  --chart-5: #4C6FA8;
+  --radius: 0.75rem;
+
+  /* Neutral surfaces */
+  --surface: #FFFDFC;
+  --surface-subtle: #F1EBE4;
+  --surface-elevated: #FFFFFF;
+  --foreground-muted: #746F69;
+  --foreground-subtle: #9A928B;
+  --border-strong: #CEC6BE;
+
+  /* Brand / Leather & Interactive */
+  --primary-hover: #75482E;
+  --primary-active: #5C3826;
+  --primary-soft: #E9DED2;
+  --primary-soft-hover: #DFCFBF;
+  --accent-brand: #B8794A;
+  --accent-soft: #F0DFCF;
+
+  --interactive: #8A5A3B;
+  --interactive-hover: #75482E;
+  --interactive-active: #5C3826;
+
+  /* Dark surface tokens — used by sidebar */
+  --dark-surface: #1C1B1A;
+  --dark-surface-elevated: #252321;
+  --dark-border: #36322F;
+  --dark-foreground: #FAF7F3;
+  --dark-muted: #B7AEA6;
+
+  /* Semantic state tokens */
+  --success: #357A55;
+  --success-soft: #E7F2EB;
+  --warning: #B7791F;
+  --warning-soft: #FBF1DB;
+  --danger: #C64B45;
+  --danger-soft: #F9E5E3;
+  --info: #4C6FA8;
+  --info-soft: #E8EEF7;
+
+  /* Border radius system */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation shadows */
+  --shadow-elevation-1: 0 1px 2px 0 rgba(33, 30, 27, 0.04), 0 0 0 1px rgba(33, 30, 27, 0.06);
+  --shadow-elevation-2: 0 4px 12px 0 rgba(33, 30, 27, 0.08), 0 1px 3px 0 rgba(33, 30, 27, 0.06);
+  --shadow-elevation-3: 0 16px 40px 0 rgba(33, 30, 27, 0.12), 0 4px 12px 0 rgba(33, 30, 27, 0.08);
+
+  /* Motion durations */
+  --duration-fast: 140ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+
+  /* Sidebar */
+  --sidebar: #1C1B1A;
+  --sidebar-foreground: #FAF7F3;
+  --sidebar-primary: #B8794A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(184, 121, 74, 0.10);
+  --sidebar-accent-foreground: #F0DFCF;
+  --sidebar-border: #36322F;
+  --sidebar-ring: #B8794A;
+  --sidebar-muted: #B7AEA6;
+}
+
+.dark {
+  --background: #1C1917;
+  --foreground: #F7F5F2;
+  --card: #292524;
+  --card-foreground: #F7F5F2;
+  --popover: #292524;
+  --popover-foreground: #F7F5F2;
+  --primary: #8A5A3B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #5C3826;
+  --secondary-foreground: #E9DED3;
+  --muted: #292524;
+  --muted-foreground: #78716C;
+  --accent: #5C3826;
+  --accent-foreground: #E9DED3;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #44403C;
+  --input: #44403C;
+  --ring: #8A5A3B;
+  --chart-1: #8A5A3B;
+  --chart-2: #5C3826;
+  --chart-3: #E9DED3;
+  --chart-4: #1C1917;
+  --chart-5: #78716C;
+  --sidebar: #1C1B1A;
+  --sidebar-foreground: #FAF7F3;
+  --sidebar-primary: #B8794A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(184, 121, 74, 0.10);
+  --sidebar-accent-foreground: #F0DFCF;
+  --sidebar-border: #36322F;
+  --sidebar-ring: #B8794A;
+
+  --success: #4CAF80;
+  --success-soft: #1A3D2B;
+  --warning: #D4A84B;
+  --warning-soft: #3D2E0E;
+  --danger: #E06360;
+  --danger-soft: #3D1A19;
+  --info: #7BA7D4;
+  --info-soft: #1A2A3D;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    font-family: var(--font-sans), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Elimination of hyperlink blue / default browser styling */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  a:hover {
+    color: var(--primary-hover);
+  }
+}
